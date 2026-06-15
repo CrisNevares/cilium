@@ -365,6 +365,9 @@ snat_v4_nat_handle_mapping(struct __ctx_buff *ctx,
 						*ext_err = (__s8)ret;
 					return DROP_NAT_NO_MAPPING;
 				}
+				/* Refresh forward entry timestamp so fwd+rev age together */
+				(*state)->common.created = bpf_mono_now();
+				__snat_create(map, tuple, *state, false);
 			}
 			barrier_data(*state);
 			return 0;
